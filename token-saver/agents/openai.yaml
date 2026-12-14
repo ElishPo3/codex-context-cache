@@ -1,6 +1,6 @@
 interface:
-  display_name: "Token qənaəti"
-  short_description: "Kod və yoxlamalarda token sərfini azalt"
-  default_prompt: "Bu tapşırığı $token-saver ilə qənaətlə yerinə yetir."
+  display_name: "Token Saver"
+  short_description: "Reduce repeated reads during coding and testing"
+  default_prompt: "Use $token-saver to complete this task with focused lookups and checks."
 policy:
   allow_implicit_invocation: true
