@@ -1,0 +1,27 @@
+name: Multi-Platform Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check shared -> platform sync drift
+        run: python scripts/sync.py --check
+      - name: Run platform compatibility checks
+        run: python scripts/check_compat.py
+      - name: Run lookup tests
+        run: python tests/test_lookup.py context-cache/scripts/lookup.py
+      - name: Run multi-platform install & isolation tests
+        run: python -m unittest discover -s tests -v

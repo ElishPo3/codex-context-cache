@@ -42,7 +42,8 @@ extensions = set('py js jsx cjs mjs ts tsx vue svelte css scss html go java kt r
 private = re.compile(r'(secret|credential|password|private.key|\.min\.|\.generated\.)', re.I)
 sensitive = re.compile(r'(?i)(password|api[_-]?key|access[_-]?token|secret|bearer\s|private key|sk-[a-z0-9]{16})')
 def linked(p):
-    return bool(getattr(p.lstat(), 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT) or p.is_symlink()
+    reparse_flag = getattr(stat, 'FILE_ATTRIBUTE_REPARSE_POINT', 0)
+    return bool(getattr(p.lstat(), 'st_file_attributes', 0) & reparse_flag) or p.is_symlink()
 def fail(e):
     raise e
 def lines(rel, source):

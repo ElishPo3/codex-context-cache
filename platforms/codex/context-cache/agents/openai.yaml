@@ -1,0 +1,6 @@
+interface:
+  display_name: "Context Cache"
+  short_description: "Find code and recall verified fixes locally"
+  default_prompt: "Use $context-cache to find the relevant code in this project."
+policy:
+  allow_implicit_invocation: true
