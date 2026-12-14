@@ -1,0 +1,6 @@
+interface:
+  display_name: "Layihə yaddaşı"
+  short_description: "Əvvəl oxunan kodu yerli indeksdən tap"
+  default_prompt: "Layihədə axtardığım hissəni $context-cache ilə tap."
+policy:
+  allow_implicit_invocation: true
